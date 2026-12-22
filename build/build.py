@@ -85,6 +85,7 @@ def price_html():
 <p class="note">{p['mustP']} 人以上須包場；{p['mustP'] - 1} 人以下可購票入場（每人每場 {p['ticketMin']} 分鐘 {p['ticket']} 元）。保證金 {p['depOrig']:,} 元另收。加派工作人員每人每小時 {p['staffHr']} 元。</p></div>
 <div><h3>撤場辦活動（場租費） <small class="note">半天 {p['halfH']} 小時</small></h3><div class="tw"><table class="price"><tr><th>規模</th><th class="n">席次</th><th class="n">平日商業</th><th class="n">平日體育</th><th class="n">假日商業</th><th class="n">假日體育</th><th class="n">保證金</th></tr>{t2}</table></div>
 <p class="note">整天 = 半天 × {p['fullMul']}；超時以時價（半天 ÷ {p['halfH']}）× {p['otMul']} 計；場佈與撤場時段以時價 × {p['setupMul']} 計。飲用水以外的飲食加收清潔費 {p['cleanFee']:,} 元。</p></div></div>
+<div class="card" id="quick" style="margin-top:22px"><h3>快速試算 <small class="note">（原設施包場，未稅）</small></h3><div class="qrow"><label>人數 <input type="number" id="q_people" min="1" max="999" value="20"></label><label>時數 <select id="q_dur"><option value="2">2 小時</option><option value="4">4 小時</option><option value="6">6 小時</option><option value="8">8 小時</option></select></label><label>日別 <select id="q_day"><option>平日</option><option>假日</option></select></label><div id="q_out" class="qout"></div></div></div>
 <h3 style="margin-top:22px">租借須知</h3><ol class="rules">{''.join('<li>' + E(r) + '</li>' for r in RATES['rules'])}</ol>'''
 
 OPT = {"mode": ["原設施包場", "撤場辦活動"], "size": ["全場", "中型", "小型"], "purpose": ["商業", "體育"], "day": ["平日", "假日"],
@@ -92,40 +93,36 @@ OPT = {"mode": ["原設施包場", "撤場辦活動"], "size": ["全場", "中�
        "wd": ["週一", "週二", "週三", "週四", "週五", "週六", "週日", "平日皆可", "週末皆可"], "tp": ["上午", "中午", "下午", "晚上", "全天"], "budget": ["1 萬以下", "1–3 萬", "3–5 萬", "5–10 萬", "10 萬以上", "不確定"]}
 
 def form_html():
-    return f'''<section id="inquiry"><div class="wrap"><h2>4F 包場線上詢價</h2><p class="sub">選好需求就能看到參考金額；送出後館方 2 個工作天內聯絡，正式報價單完成可用查詢碼下載。</p>
+    return f"""<section id="inquiry"><div class="wrap"><h2>4F 包場需求單</h2><p class="sub">填好需求送出，館方 2 個工作天內與您聯絡確認檔期並提供正式報價；報價單完成後可用查詢碼下載。</p>
 <script>window.RATES={json.dumps(RATES, ensure_ascii=False)};window.OPT={json.dumps(OPT, ensure_ascii=False)};</script>
-<div class="steps" id="steps"><span>1 選擇需求</span><span>2 時間與聯絡</span><span>3 確認送出</span></div>
-<div id="s1"><div class="lay"><div>
- <div class="card"><h3>使用方式</h3><div class="chips" id="c_mode"></div>
-  <div class="lbl">參加人數</div><div class="rng"><input type="range" id="people" min="1" max="100" value="20" aria-label="參加人數"><b id="peopleV"></b></div>
-  <div class="lbl">使用時長 <small>（每格 30 分鐘）</small></div><div class="rng"><input type="range" id="dur" min="0.5" max="16" step="0.5" value="2" aria-label="使用時長"><b id="durV"></b></div>
-  <div class="lbl">日別</div><div class="chips" id="c_day"></div>
-  <div id="ev4" hidden><div class="lbl">場地規模</div><div class="chips" id="c_size"></div><div class="lbl">活動性質</div><div class="chips" id="c_purpose"></div><div class="lbl">場佈／撤場時數 <small>（時價 × 0.5）</small></div><span class="stp" data-k="setupH" data-max="12"></span></div>
-  <div class="lbl">加派工作人員 <small>（包場已含人數以外，每人每小時 500）</small></div><span class="stp" data-k="staff" data-max="10"></span>
-  <div class="lbl">活動類型</div><div class="chips" id="c_type"></div>
-  <div class="lbl">加購項目 <small>（餐飲加收清潔費 5,000；其他項目館方報價時列出）</small></div><div class="chips" id="c_extra"></div></div>
-</div><aside class="est" id="est"></aside></div>
-<div class="err" id="e1"></div><div class="cta"><button class="btn" data-go="2" type="button">下一步：時間與聯絡 →</button></div></div>
-<div id="s2" hidden><div class="card"><h3>預計使用時間 <small class="note">（可複選，不確定可略過）</small></h3>
-  <div class="lbl">預計季度</div><div class="chips" id="c_q"></div>
-  <div class="lbl">指定日期</div><div style="display:flex;gap:8px"><input type="date" id="dateIn" style="max-width:220px" aria-label="指定日期"><button class="btn o" type="button" id="dateAdd">加入</button></div><div class="dchips" id="dateL"></div>
-  <div class="lbl">星期偏好</div><div class="chips" id="c_wd"></div><div class="lbl">時段偏好</div><div class="chips" id="c_tp"></div><div class="lbl">預算</div><div class="chips" id="c_budget"></div></div>
- <div class="card"><h3>聯絡資料</h3><div class="two">
+<div class="lay"><div>
+ <div class="card"><h3>1 活動內容</h3>
+  <div class="lbl">活動類型 <span class="req">*</span></div><div class="chips" id="c_type"></div>
+  <div class="two"><div><div class="lbl">預計人數 <span class="req">*</span></div><input type="number" id="people" min="1" max="999" inputmode="numeric" placeholder="例：40"></div>
+  <div><div class="lbl">預計使用時數</div><select id="dur"><option value="2">2 小時（一節）</option><option value="4">4 小時（兩節）</option><option value="6">6 小時（半天）</option><option value="8">8 小時</option><option value="12">整天</option><option value="0">還不確定</option></select></div></div>
+  <div class="lbl">使用方式</div><div class="chips" id="c_mode"></div>
+  <div id="ev4" hidden><div class="lbl">活動規模</div><div class="chips" id="c_size"></div><div class="lbl">活動性質</div><div class="chips" id="c_purpose"></div></div>
+  <div class="lbl">加購需求 <small>（可複選，館方報價時列出）</small></div><div class="chips" id="c_extra"></div>
+  <div class="lbl">預算</div><div class="chips" id="c_budget"></div></div>
+ <div class="card"><h3>2 預計時間</h3>
+  <div class="two"><div><div class="lbl">第一希望日期 <span class="req">*</span></div><input type="date" id="d1"></div><div><div class="lbl">第二希望日期 <small>（備用）</small></div><input type="date" id="d2"></div></div>
+  <div class="lbl">時段</div><div class="chips" id="c_tp"></div>
+  <div class="lbl">日期還沒定？</div><div class="chips" id="c_q"></div><div class="chips" id="c_wd" style="margin-top:6px"></div></div>
+ <div class="card"><h3>3 聯絡資料</h3><div class="two">
   <div><div class="lbl">聯絡人 <span class="req">*</span></div><input type="text" id="name" maxlength="50" autocomplete="name"></div>
   <div><div class="lbl">單位／公司</div><input type="text" id="org" maxlength="80" autocomplete="organization"></div>
-  <div><div class="lbl">電話 <span class="req">*</span> <small>（電話或 Email／LINE 擇一）</small></div><input type="tel" id="phone" maxlength="30" autocomplete="tel"></div>
+  <div><div class="lbl">電話 <span class="req">*</span></div><input type="tel" id="phone" maxlength="30" autocomplete="tel"></div>
   <div><div class="lbl">Email／LINE ID</div><input type="text" id="email" maxlength="100" autocomplete="email"></div></div>
-  <div class="lbl">方便聯絡時間</div><div class="two" id="ctg"></div>
+  <div class="lbl">方便聯絡時段</div><div class="chips" id="c_ct"></div>
+  <div class="two" style="margin-top:4px"><div><div class="lbl">發票抬頭 <small>（需要公司發票再填）</small></div><input type="text" id="invTitle" maxlength="80"></div><div><div class="lbl">統一編號</div><input type="text" id="invTaxId" maxlength="8" inputmode="numeric" placeholder="8 碼數字"></div></div>
   <div class="lbl">其他需求或備註</div><textarea id="f_note" maxlength="1000" placeholder="例如：需要音響、想安排闖關活動、預計 10 點進場…"></textarea>
-  <input class="hp" type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true"></div>
- <div class="card"><h3>發票資訊 <small class="note">（需要開立公司發票再填）</small></h3><div class="two"><div><div class="lbl">發票抬頭</div><input type="text" id="invTitle" maxlength="80"></div><div><div class="lbl">統一編號</div><input type="text" id="invTaxId" maxlength="8" inputmode="numeric" placeholder="8 碼數字"></div></div>
+  <input class="hp" type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
   <label style="display:flex;gap:8px;margin-top:14px;font-size:14px;align-items:flex-start"><input type="checkbox" id="agree" style="margin-top:5px"> 我同意{VENUE['name']}使用以上資料與我聯絡並提供報價。</label></div>
- <div class="err" id="e2"></div><div class="cta"><button class="btn o" data-go="1" type="button">← 上一步</button><button class="btn" data-go="3" type="button">下一步：確認 →</button></div></div>
-<div id="s3" hidden><div class="lay"><div class="card"><h3>請確認詢價內容</h3><dl class="sum" id="sum"></dl></div><aside class="est" id="est2"></aside></div>
- <div class="err" id="e3"></div><div class="cta"><button class="btn o" data-go="2" type="button">← 修改</button><button class="btn g" id="submit" type="button">送出詢價</button></div></div>
-<div id="s4" hidden><div class="done"><h3 style="color:var(--blue2);font-size:24px;margin:0 0 6px">已收到您的詢價</h3><p>詢問編號 <b id="okId"></b></p><p>請保存查詢碼，正式報價單完成後可用它下載：</p><div class="code" id="okCode"></div>
+ <div class="err" id="e1"></div><div class="cta"><button class="btn g" id="submit" type="button">送出需求單</button></div>
+</div><aside class="est side" id="est"><h3>怎麼進行</h3><ol class="howto"><li>送出需求單，拿到查詢碼</li><li>館方 2 個工作天內聯絡，確認檔期與細節</li><li>收到正式報價單，付訂金保留檔期</li><li>活動前一週確認流程與人數</li></ol><p class="nt" style="padding:0">10 人以上才能包場；9 人以下可直接購票入場。價格見上方價目表，正式報價以館方報價單為準。</p><p class="nt" style="padding:0">急件請直接來電 <a href="tel:0223660285">{VENUE['phone']}</a>（{VENUE['hours']}）</p></aside></div>
+<div id="s4" hidden><div class="done"><h3 style="color:var(--blue2);font-size:24px;margin:0 0 6px">已收到您的需求單</h3><p>詢問編號 <b id="okId"></b></p><p>請保存查詢碼，正式報價單完成後可用它下載：</p><div class="code" id="okCode"></div>
  <p><a class="btn o" id="okLink" href="/quote/">前往查詢頁</a></p><p class="note">館方會在 2 個工作天內與您聯絡。有填 Email 的話，查詢碼也會寄到您的信箱。</p></div></div>
-</div></section>'''
+</div></section>"""
 
 def write(path, s):
     full = os.path.join(ROOT, path.lstrip('/'))

@@ -125,3 +125,13 @@ footer a{color:#fff}
 .toast.on{opacity:1}
 .callout{background:#e8f1fb;border-left:4px solid var(--blue2);border-radius:10px;padding:14px 18px;margin:0 0 20px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.howto{margin:8px 0 14px;padding-left:22px;line-height:1.8;font-size:15px}
+.est.side h3{margin-top:0}
+.qrow{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+.qrow label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700}
+.qrow input,.qrow select{width:120px}
+.qout{display:flex;flex-direction:column;margin-left:auto;text-align:right}
+.qout b{font-size:24px;color:var(--blue2)}
+.qout span{font-size:13px;color:var(--mut)}
+@media(max-width:600px){.qout{margin-left:0;text-align:left;width:100%}}
