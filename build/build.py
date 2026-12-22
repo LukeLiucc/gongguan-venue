@@ -159,7 +159,7 @@ home = head(home_title, home_desc, '/', [venue_ld(), offers_ld(), faq_ld()]) + n
 <h2 class="kicker">3D 場館導覽</h2>
 <h2 class="q">想先看環境再決定？在線上走一圈</h2>
 <p>4F 虛擬賽場、3F 運動特訓場、2F 體能基地、游泳館都能切換，點設備看照片與介紹。</p></div>
-<div class="tourbox"><iframe id="tour" src="/tour/?v=5#4f" title="公館運動館 3D 立體導覽" loading="lazy" allow="fullscreen"></iframe></div>
+<div class="tourbox"><iframe id="tour" src="/tour/?v=6#4f" title="公館運動館 3D 立體導覽" loading="lazy" allow="fullscreen"></iframe></div>
 <div class="tourhint">拖曳旋轉、滑動縮放；導覽左上角可切換樓層。</div></section>
 <section class="intro"><div class="wrap">
 <h2 class="kicker">常見問題</h2>
