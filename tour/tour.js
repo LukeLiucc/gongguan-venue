@@ -20,7 +20,7 @@ function setFloor(k,quiet){
 }
 function open(i){
  cur=(i+Z.length)%Z.length;const z=Z[cur];if(z.fl!==fl)setFloor(z.fl);
- $('card').classList.toggle('np',!!z.np);$('im').hidden=!!z.np;if(!z.np){$('im').src=z.id+'.jpg';$('im').alt=z.n+'實景照片'}$('nm').textContent=z.n;$('en').textContent=z.e;$('tx').textContent=z.t;$('wh').textContent='位置：'+z.w;
+ $('card').classList.toggle('np',!!z.np);$('im').hidden=!!z.np;if(!z.np){$('im').src=z.id+'.jpg?v=3';$('im').alt=z.n+'實景照片'}$('nm').textContent=z.n;$('en').textContent=z.e;$('tx').textContent=z.t;$('wh').textContent='位置：'+z.w;
  $('card').hidden=false;$('card').scrollTop=0;$('all').hidden=false;document.body.classList.add('open');mark();go(z);
  const q=$('qt');if(q){q.hidden=z.fl!=='4f';q.onclick=()=>parent.postMessage({type:'quote',id:z.id,name:z.n,floor:z.fl},'*')}
  const ln=$('site');if(ln)ln.hidden=EMB&&z.fl==='4f';
