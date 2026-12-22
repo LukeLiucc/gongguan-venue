@@ -8,7 +8,7 @@ TODAY = datetime.date.today().isoformat()
 
 def head(title, desc, path, ld=None, noindex=False, extra=''):
     url = SITE + path
-    og = SITE + '/tour/' + ('racing' if path in ('/', '/4f/') else {'/3f/': 'ski', '/2f/': 'gym', '/pool/': 'pool'}.get(path, 'racing')) + '.jpg'
+    og = SITE + '/tour/' + ('hero' if path in ('/', '/4f/') else {'/3f/': 'ski', '/2f/': 'gym', '/pool/': 'pool'}.get(path, 'racing')) + '.jpg'
     return f'''<!DOCTYPE html>
 <html lang="zh-Hant-TW" data-api="{API}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
