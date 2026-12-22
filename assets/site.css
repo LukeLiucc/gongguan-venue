@@ -1,4 +1,4 @@
-:root{--navy:#0a2350;--deep:#071838;--blue:#0a84d6;--blue2:#0869ad;--green:#8dc63f;--ink:#10264d;--mut:#55688a;--line:#d9e3f0;--bg:#f4f7fb;--card:#fff}
+:root{--navy:#0a2350;--deep:#071838;--blue:#008cd7;--blue2:#0a6fb3;--green:#8fc41e;--ink:#1d2a3a;--mut:#5e6b7d;--line:#e3e8ee;--bg:#fff;--card:#fff}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
@@ -10,17 +10,17 @@ button{cursor:pointer;border:0;background:none}
 [hidden]{display:none!important}
 .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
 /* header */
-.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20}
-.top .wrap{display:flex;align-items:center;gap:14px;height:60px}
-.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:18px;white-space:nowrap}
-.brand small{display:block;font-size:11px;font-weight:500;color:#bcd0ee;letter-spacing:.08em}
+.top{background:#fff;color:var(--ink);position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:70px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--blue);text-decoration:none;font-weight:800;font-size:20px;white-space:nowrap}
+.brand small{display:block;font-size:11px;font-weight:500;color:var(--mut);letter-spacing:.08em}
 .brand{flex:none}
 .menu{display:flex;gap:2px;margin-left:auto;flex:1;min-width:0;justify-content:flex-end;overflow-x:auto;scrollbar-width:none}
 @media(max-width:700px){.brand small{display:none}.menu{justify-content:flex-start}}
 .menu::-webkit-scrollbar{display:none}
-.menu a{flex:none;color:#dfe8f7;text-decoration:none;padding:8px 12px;border-radius:8px;white-space:nowrap;font-size:15px}
-.menu a:hover,.menu a.on{background:#143a78;color:#fff}
-.menu a.cta{background:var(--green);color:var(--navy);font-weight:700}
+.menu a{flex:none;color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:99px;white-space:nowrap;font-size:16px;font-weight:600}
+.menu a:hover,.menu a.on{color:var(--blue)}
+.menu a.cta{background:var(--blue);color:#fff;font-weight:700;padding:10px 22px;margin-left:8px}
 /* hero with 3D tour */
 .hero{background:var(--deep);color:#fff}
 .hero .wrap{padding:28px 20px 0}
@@ -31,7 +31,7 @@ button{cursor:pointer;border:0;background:none}
 .tourhint{background:var(--navy);color:#bcd0ee;font-size:14px;padding:8px 20px;text-align:center}
 /* sections */
 section{padding:52px 0}
-section.alt{background:#fff}
+section.alt{background:#f5f8fb}
 h2{font-size:clamp(22px,3vw,30px);margin:0 0 6px;line-height:1.25}
 .sub{color:var(--mut);margin:0 0 24px;font-size:16px}
 .grid{display:grid;gap:34px 28px;grid-template-columns:repeat(3,1fr)}
@@ -149,3 +149,32 @@ footer a{color:#fff}
 .tour2 h2{color:#fff}.tour2 .sub{color:#bcd0ee}
 .tour2 .tourbox{height:min(85vh,820px)}
 @media(max-width:860px){.h2grid{grid-template-columns:1fr}.h2text{text-align:left}}
+
+/* walkin-style home */
+.hero3{position:relative;padding:0;height:min(62vh,560px);min-height:360px;overflow:hidden}
+.hero3 img{width:100%;height:100%;object-fit:cover}
+.hero3t{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 20px;background:linear-gradient(rgba(0,0,0,.18),rgba(0,0,0,.32))}
+.hero3t h1{color:#fff;text-align:center;font-size:clamp(26px,4.2vw,46px);line-height:1.3;font-weight:800;max-width:960px;margin:0;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.intro{text-align:center;padding:56px 0}
+.intro .kicker{color:var(--blue);font-size:clamp(22px,2.6vw,28px);font-weight:800;margin:0 0 10px;padding-top:26px;border-top:1px solid var(--line)}
+.intro .kicker:first-child{}
+.intro .q{color:var(--ink);font-size:clamp(19px,2.2vw,24px);font-weight:800;margin:0 0 18px}
+.intro>.wrap>p{font-size:17px;line-height:1.9;color:#2b3645;margin:0 auto 14px;max-width:900px}
+.intro .l{text-align:left;margin-top:26px}
+.grid.cap{margin-top:40px}
+.grid.cap .item p{margin:16px 0 0;font-size:17px;line-height:1.75;color:#2b3645}
+.grid.cap .item p b{font-size:19px}
+.cta.c{justify-content:center;margin-top:40px}
+.btn.big{min-height:56px;padding:0 34px;font-size:18px;border-radius:99px}
+.btn.g{background:var(--green);color:#fff}
+.formwrap{background:#fff}
+.formwrap #inquiry{border-top:1px solid var(--line)}
+.formwrap h2{color:var(--blue);text-align:center}.formwrap .sub{text-align:center}
+.faq2{text-align:left;max-width:900px;margin:0 auto}
+.faq2 h3{font-size:18px;margin:22px 0 6px;color:var(--ink)}
+.faq2 p{margin:0;color:#2b3645;line-height:1.85}
+.tour2,.tourhint{background:#f5f8fb;color:var(--ink)}
+#tour3d .tourbox{height:min(80vh,760px);margin-top:28px}
+.tourhint{text-align:center;padding:12px 0 0}
+footer{background:#1d2a3a}
+@media(max-width:700px){.hero3t h1{font-size:24px}.intro>.wrap>p br{display:none}}

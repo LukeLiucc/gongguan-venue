@@ -53,7 +53,7 @@
     if (!S.type) return err.textContent = '請選活動類型。';
     if (!(+val('people') > 0)) return err.textContent = '請填預計人數。';
     if (!val('d1') && !S.q.length && !S.wd.length) return err.textContent = '請填第一希望日期，或先選預計季度／星期。';
-    if (!val('name') || !val('phone') || !val('email')) return err.textContent = '請填聯絡人、電話與 Email。';
+    if (!val('name') || !val('org') || !val('phone') || !val('email')) return err.textContent = '請填聯絡人、單位／公司、電話與 Email。';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'))) return err.textContent = 'Email 格式不對，請再確認。';
     if (val('invTaxId') && !/^\d{8}$/.test(val('invTaxId'))) return err.textContent = '統一編號請填 8 碼數字。';
     if (!$('agree').checked) return err.textContent = '請勾選同意館方使用資料聯絡您。';
