@@ -48,7 +48,7 @@ def items_html(f, with_quote):
     for it in f['items']:
         acts = f'<div class="acts"><a class="btn s" href="/4f/#inquiry">包場詢價</a><a class="btn s o" href="/tour/#4f" target="_blank" rel="noopener">看 3D 位置</a></div>' if with_quote else ''
         qty = f'<span class="qty">{E(it["qty"])}</span>' if it.get('qty') else ''
-        img = f'<img src="/tour/{it["id"]}.jpg" alt="{E(VENUE["name"])} {E(f["tab"])} {E(it["n"])}" loading="lazy" width="900" height="600">' if os.path.exists(os.path.join(ROOT, 'tour', it['id'] + '.jpg')) else '<div style="aspect-ratio:3/2;background:linear-gradient(135deg,#0d2c63,#143a78)"></div>'
+        img = f'<img src="/tour/{it["id"]}.jpg" alt="{E(VENUE["name"])} {E(f["tab"])} {E(it["n"])}" loading="lazy">' if os.path.exists(os.path.join(ROOT, 'tour', it['id'] + '.jpg')) else '<div class="ph"></div>'
         out.append(f'<article class="item" id="{it["id"]}">{img}<div class="b"><h3>{E(it["n"])}</h3><p class="en">{E(it["e"])}</p>{qty}<ul>{"".join("<li>" + E(d) + "</li>" for d in it["d"])}</ul>{acts}</div></article>')
     return '<div class="grid">' + ''.join(out) + '</div>'
 
