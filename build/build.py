@@ -27,7 +27,7 @@ def head(title, desc, path, ld=None, noindex=False, extra=''):
 </head><body>'''
 
 def nav(cur):
-    links = [('/', '首頁'), ('/4f/', '4F 虛擬賽場'), ('/3f/', '3F 特訓場'), ('/2f/', '2F 體能基地'), ('/pool/', '游泳館'), ('/quote/', '查詢報價單')]
+    links = [('/', '首頁'), ('/4f/', '4F 包場'), ('/quote/', '查詢報價單')]
     a = ''.join(f'<a href="{p}"{" class=on" if p == cur else ""}>{t}</a>' for p, t in links)
     return f'''<header class="top"><div class="wrap"><a class="brand" href="/">公館運動館<small>TAIPEI GONGGUAN SPORTS CENTER</small></a>
 <nav class="menu" aria-label="主選單">{a}<a class="cta" href="/4f/#inquiry">4F 包場詢價</a></nav></div></header>'''
@@ -41,7 +41,7 @@ def footer():
 def tour(key, h1, lead):
     return f'''<div class="hero"><div class="wrap"><h1>{E(h1)}</h1><p class="lead">{E(lead)}</p></div>
 <div class="tourbox"><iframe id="tour" src="/tour/#{key}" title="{E(h1)} 3D 立體導覽" loading="eager" allow="fullscreen"></iframe></div>
-<div class="tourhint">拖曳旋轉、滑動縮放；點設備會飛過去並顯示照片與介紹。左上角可切換樓層。</div></div>'''
+<div class="tourhint">拖曳旋轉、滑動縮放；點設備會飛過去並顯示照片與介紹。導覽左上角可切換樓層，4F 設備卡片有「包場詢價」。</div></div>'''
 
 def items_html(f, with_quote):
     out = []
@@ -137,8 +137,7 @@ home_title = "公館運動館｜3D 場館導覽、4F 虛擬運動包場與企業
 home_desc = "臺北市公館運動館 3D 立體導覽：4F 虛擬賽場、3F 運動特訓場、2F 體能基地、游泳館。4F 賽車模擬器、電競基地等九項虛擬運動可整層包場，企業團建、家庭日、校外教學線上試算與詢價。"
 fc = ''.join(f'<a class="fc" href="{f["path"]}"><img src="/tour/{f["hero"]}.jpg" alt="{E(f["name"])}" loading="lazy"><span class="tag">{E(f["tab"])}</span><div class="t"><b>{E(f["name"])}</b><span>{E(f["en"])}・{len(f["items"])} 個區域</span></div></a>' for f in FLOORS)
 f4 = FLOORS[0]
-home = head(home_title, home_desc, '/', [venue_ld(), faq_ld()]) + nav('/') + tour('4f', '公館運動館 3D 場館導覽', '4F 虛擬賽場、3F 運動特訓場、2F 體能基地、游泳館，先在線上走一圈。4F 九項虛擬運動與電競基地可以整層包場，企業團建、家庭日、校外教學都適合。') + f'''
-<section><div class="wrap"><h2>四個樓層，先在線上走一圈</h2><p class="sub">點樓層進去看設備介紹與 3D 位置。只有 4F 開放線上試算與包場詢價。</p><div class="floors">{fc}</div></div></section>
+home = head(home_title, home_desc, '/', [venue_ld(), faq_ld()]) + nav('/') + tour('4f', '公館運動館 3D 場館導覽', '4F 虛擬賽場、3F 運動特訓場、2F 體能基地、游泳館。4F 九項虛擬運動與電競基地可以整層包場，企業團建、家庭日、校外教學都適合。') + f'''
 <section class="alt"><div class="wrap"><h2>4F 虛擬賽場包場</h2><p class="sub">{E(f4['intro'])}</p>{items_html(f4, True)}<div class="cta" style="justify-content:center;margin-top:26px"><a class="btn g" href="/4f/#inquiry">4F 包場線上詢價</a><a class="btn o" href="/4f/#price">看包場價目</a></div></div></section>
 <section><div class="wrap"><h2>常見問題</h2><p class="sub">包場人數、餐飲、付款與取消規定。</p>{faq_html()}</div></section>
 <section class="alt"><div class="wrap"><h2>場館資訊與交通</h2><p class="sub">{E(VENUE['name'])}由{E(VENUE['company'])}營運。</p>{info_html()}</div></section>''' + footer()

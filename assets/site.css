@@ -26,7 +26,7 @@ button{cursor:pointer;border:0;background:none}
 .hero .wrap{padding:28px 20px 0}
 .hero h1{margin:0 0 6px;font-size:clamp(26px,4vw,40px);line-height:1.2;font-weight:800}
 .hero p.lead{margin:0 0 18px;color:#bcd0ee;font-size:17px;max-width:760px}
-.tourbox{position:relative;height:min(78vh,720px);min-height:460px;background:#0d2c63}
+.tourbox{position:relative;height:calc(100vh - 64px);min-height:520px;max-height:960px;background:#0d2c63}
 .tourbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .tourhint{background:var(--navy);color:#bcd0ee;font-size:14px;padding:8px 20px;text-align:center}
 /* sections */
