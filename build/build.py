@@ -144,6 +144,12 @@ home = head(home_title, home_desc, '/', [venue_ld(), offers_ld(), faq_ld()]) + n
 <div class="cta c"><a class="btn g big" href="#inquiry">填寫需求單，由專人聯繫</a></div>
 </div></section>
 <section class="intro alt"><div class="wrap">
+<h2 class="kicker">媒體報導</h2>
+<h2 class="q">全台第一座虛擬運動館，開幕當天的新聞畫面</h2>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/nQpvqobsIqA" title="全台第一座！「虛擬運動館」台北開幕／愛爾達電視" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<p class="vcap">愛爾達體育家族 ELTA Sports｜2026 年 11 月 11 日</p>
+</div></section>
+<section class="intro alt"><div class="wrap">
 <h2 class="kicker">4F 包場價目</h2>
 <h2 class="q">包一層要多少錢？先看價目、自己試算</h2>
 <p>未稅價。頁面載入後會以館方最新價目表為準，正式金額以館方報價單為主。</p>
