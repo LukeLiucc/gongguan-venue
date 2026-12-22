@@ -48,7 +48,7 @@ def items_html(f, with_quote):
     for it in f['items']:
         acts = f'<div class="acts"><a class="btn s" href="/4f/#inquiry">包場詢價</a><a class="btn s o" href="/tour/#4f" target="_blank" rel="noopener">看 3D 位置</a></div>' if with_quote else ''
         qty = f'<span class="qty">{E(it["qty"])}</span>' if it.get('qty') else ''
-        img = f'<img src="/tour/{it["id"]}.jpg" alt="{E(VENUE["name"])} {E(f["tab"])} {E(it["n"])}" loading="lazy">' if os.path.exists(os.path.join(ROOT, 'tour', it['id'] + '.jpg')) else '<div class="ph"></div>'
+        img = f'<img src="/tour/{it["id"]}{"-2" if f["key"]=="4f" else ""}.jpg" alt="{E(VENUE["name"])} {E(f["tab"])} {E(it["n"])}" loading="lazy">' if os.path.exists(os.path.join(ROOT, 'tour', it['id'] + '.jpg')) else '<div class="ph"></div>'
         out.append(f'<article class="item" id="{it["id"]}">{img}<div class="b"><h3>{E(it["n"])}</h3><p class="en">{E(it["e"])}</p>{qty}<ul>{"".join("<li>" + E(d) + "</li>" for d in it["d"])}</ul>{acts}</div></article>')
     return '<div class="grid">' + ''.join(out) + '</div>'
 
@@ -57,7 +57,7 @@ def venue_ld():
             "address": {"@type": "PostalAddress", "streetAddress": "思源街1號", "addressLocality": "中正區", "addressRegion": "臺北市", "postalCode": "100", "addressCountry": "TW"},
             "geo": {"@type": "GeoCoordinates", "latitude": VENUE['lat'], "longitude": VENUE['lng']},
             "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "06:00", "closes": "22:00"}],
-            "parentOrganization": {"@type": "Organization", "name": VENUE['company']}, "sameAs": [VENUE['site']], "image": SITE + "/tour/hero.jpg"}
+            "parentOrganization": {"@type": "Organization", "name": VENUE['company']}, "sameAs": [VENUE['site']], "image": SITE + "/tour/hero-2.jpg"}
 
 def faq_ld():
     return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
@@ -66,7 +66,7 @@ def crumbs(path, name):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "公館運動館", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": name, "item": SITE + path}]}
 
 def offers_ld():
-    return {"@context": "https://schema.org", "@type": "Product", "name": "公館運動館 4F 虛擬賽場包場", "description": "4F 原設施包場，每節 2 小時，依人數級距計價，含館方工作人員。", "image": SITE + "/tour/hero.jpg", "brand": {"@type": "Organization", "name": VENUE['company']},
+    return {"@context": "https://schema.org", "@type": "Product", "name": "公館運動館 4F 虛擬賽場包場", "description": "4F 原設施包場，每節 2 小時，依人數級距計價，含館方工作人員。", "image": SITE + "/tour/hero-2.jpg", "brand": {"@type": "Organization", "name": VENUE['company']},
             "offers": [{"@type": "Offer", "name": f"{t['min']}–{t['max']} 人 每節 2 小時", "price": t['price'], "priceCurrency": "TWD", "url": SITE + "/4f/#price", "availability": "https://schema.org/InStock"} for t in RATES['tiers']]}
 
 def faq_html():
@@ -138,7 +138,7 @@ home = head(home_title, home_desc, '/', [venue_ld(), offers_ld(), faq_ld()]) + n
 <h1>公館運動館企業團建・包場<small>台北虛擬運動場地｜4F 虛擬賽場</small></h1>
 <p class="lead">賽車模擬器、電競基地、虛擬自行車等九項虛擬運動整層包場，10 人以上就能辦，捷運公館站步行可達。</p>
 <div class="cta"><a class="btn g" href="#inquiry">填包場需求單</a><a class="btn o" href="#price">看價目與試算</a></div>
-</div><img src="/tour/hero.jpg" alt="公館運動館 4F 虛擬賽場企業團建" width="1200" height="800" fetchpriority="high"></div>
+</div><img src="/tour/hero-2.jpg" alt="公館運動館 4F 虛擬賽場企業團建" width="1200" height="800" fetchpriority="high"></div>
 <div class="h2text">
 <h2>為什麼把團建、家庭日辦在公館運動館</h2>
 <p>企業團建、家庭日、校外教學，最難的是找一個每個人都能參與、不用體力門檻、下雨也照辦的地方。公館運動館 4F 虛擬賽場把賽車、摩托車、自行車、划船、棒球、匹克球、熱舞、滑板和電競放在同一層，10 人到 230 人都排得進來，館方配工作人員帶玩，不用自己想流程。</p>
