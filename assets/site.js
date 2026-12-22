@@ -53,13 +53,14 @@
     if (!S.type) return err.textContent = '請選活動類型。';
     if (!(+val('people') > 0)) return err.textContent = '請填預計人數。';
     if (!val('d1') && !S.q.length && !S.wd.length) return err.textContent = '請填第一希望日期，或先選預計季度／星期。';
-    if (!val('name') || !val('phone')) return err.textContent = '請填聯絡人與電話。';
+    if (!val('name') || !val('phone') || !val('email')) return err.textContent = '請填聯絡人、電話與 Email。';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'))) return err.textContent = 'Email 格式不對，請再確認。';
     if (val('invTaxId') && !/^\d{8}$/.test(val('invTaxId'))) return err.textContent = '統一編號請填 8 碼數字。';
     if (!$('agree').checked) return err.textContent = '請勾選同意館方使用資料聯絡您。';
     b.disabled = true; b.textContent = '送出中…';
     var note = (S.mode === '還不確定' ? '【使用方式還不確定】' : '') + (val('dur') === '0' ? '【時數未定】' : '') + val('f_note');
     var d = { action: 'submit', name: val('name'), org: val('org'), phone: val('phone'), email: val('email'), contactTime: S.ct.join('、'), invTitle: val('invTitle'), invTaxId: val('invTaxId'), type: S.type, people: +val('people'), dur: +val('dur') || 0, plans: [plan()], quarters: S.q, dates: [val('d1'), val('d2')].filter(Boolean), weekdays: S.wd, timePrefs: S.tp, budget: S.budget, note: note, website: $('website').value };
-    post(d).then(function (r) { if (!r.ok) throw new Error(r.error || '送出失敗'); $('okId').textContent = r.id; $('okCode').textContent = r.code; $('okLink').href = '/quote/#' + r.code; form.querySelector('.lay').hidden = true; $('s4').hidden = false; form.scrollIntoView({ behavior: 'smooth', block: 'start' }); }).catch(function (e) { b.disabled = false; b.textContent = '送出需求單'; err.textContent = '送出失敗：' + e.message; });
+    post(d).then(function (r) { if (!r.ok) throw new Error(r.error || '送出失敗'); $('okId').textContent = r.id; form.querySelector('.lay').hidden = true; $('s4').hidden = false; form.scrollIntoView({ behavior: 'smooth', block: 'start' }); }).catch(function (e) { b.disabled = false; b.textContent = '送出需求單'; err.textContent = '送出失敗：' + e.message; });
   };
   if (location.hash === '#inquiry') setTimeout(function () { form.scrollIntoView(); }, 300);
 })();

@@ -27,14 +27,14 @@ def head(title, desc, path, ld=None, noindex=False, extra=''):
 </head><body>'''
 
 def nav(cur):
-    links = [('/', '首頁'), ('/4f/', '4F 包場'), ('/quote/', '查詢報價單')]
+    links = [('/', '首頁'), ('/4f/', '4F 包場')]
     a = ''.join(f'<a href="{p}"{" class=on" if p == cur else ""}>{t}</a>' for p, t in links)
     return f'''<header class="top"><div class="wrap"><a class="brand" href="/">公館運動館<small>TAIPEI GONGGUAN SPORTS CENTER</small></a>
 <nav class="menu" aria-label="主選單">{a}<a class="cta" href="/4f/#inquiry">4F 包場詢價</a></nav></div></header>'''
 
 def footer():
     return f'''<footer><div class="wrap"><b style="color:#fff">{VENUE['name']}</b>｜{VENUE['company']}<br>{VENUE['address']}｜電話 <a href="tel:{VENUE['phone'].replace('-', '')}">{VENUE['phone']}</a>｜<a href="mailto:{VENUE['email']}">{VENUE['email']}</a>｜LINE {VENUE['line']}｜{VENUE['hours']}<br>
-<a href="{VENUE['site']}" rel="noopener">場館官網</a>・<a href="/4f/#price">4F 包場價目</a>・<a href="/quote/">查詢報價單</a></div></footer>
+<a href="{VENUE['site']}" rel="noopener">場館官網</a>・<a href="/4f/#price">4F 包場價目</a></div></footer>
 <div id="toast" class="toast" role="status"></div>
 <script src="/assets/calc.js"></script><script src="/assets/site.js"></script></body></html>'''
 
@@ -74,7 +74,7 @@ def faq_html():
 
 def info_html():
     return f'''<div class="info"><div><b>地址</b>{VENUE['address']}<br>捷運公館站步行可達</div><div><b>包場專線</b><a href="tel:0223660285">{VENUE['phone']}</a><br>{VENUE['hours']}</div><div><b>Email／LINE</b><a href="mailto:{VENUE['email']}">{VENUE['email']}</a><br>LINE 官方帳號 {VENUE['line']}</div><div><b>官網</b><a href="{VENUE['site']}" rel="noopener">tgsc.landseedsports.com</a><br>課程、票價與最新公告</div></div>
-<iframe class="map" style="margin-top:18px" loading="lazy" title="公館運動館地圖" src="https://www.google.com/maps?q={VENUE['lat']},{VENUE['lng']}&z=16&output=embed"></iframe>'''
+<iframe class="map" style="margin-top:18px" loading="lazy" title="公館運動館地圖" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3615.643702339762!2d121.5330605!3d25.0122201!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3442a9cbd78abccb%3A0x9e5c34ff398aa76d!2z6IGv5paw6auU6IKyLeiHuuWMl-W4guWFrOmkqOmBi-WLlemkqA!5e0!3m2!1szh-TW!2stw!4v1797938804640!5m2!1szh-TW!2stw" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>'''
 
 def price_html():
     p = RATES['p']; tiers = RATES['tiers']; ev = RATES['ev']
@@ -93,7 +93,7 @@ OPT = {"mode": ["原設施包場", "撤場辦活動"], "size": ["全場", "中�
        "wd": ["週一", "週二", "週三", "週四", "週五", "週六", "週日", "平日皆可", "週末皆可"], "tp": ["上午", "中午", "下午", "晚上", "全天"], "budget": ["1 萬以下", "1–3 萬", "3–5 萬", "5–10 萬", "10 萬以上", "不確定"]}
 
 def form_html():
-    return f"""<section id="inquiry"><div class="wrap"><h2>4F 包場需求單</h2><p class="sub">填好需求送出，館方 2 個工作天內與您聯絡確認檔期並提供正式報價；報價單完成後可用查詢碼下載。</p>
+    return f"""<section id="inquiry"><div class="wrap"><h2>4F 包場需求單</h2><p class="sub">填好需求送出，館方 2 個工作天內與您聯絡確認檔期，正式報價單會寄到您的 Email。</p>
 <script>window.RATES={json.dumps(RATES, ensure_ascii=False)};window.OPT={json.dumps(OPT, ensure_ascii=False)};</script>
 <div class="lay"><div>
  <div class="card"><h3>1 活動內容</h3>
@@ -112,16 +112,15 @@ def form_html():
   <div><div class="lbl">聯絡人 <span class="req">*</span></div><input type="text" id="name" maxlength="50" autocomplete="name"></div>
   <div><div class="lbl">單位／公司</div><input type="text" id="org" maxlength="80" autocomplete="organization"></div>
   <div><div class="lbl">電話 <span class="req">*</span></div><input type="tel" id="phone" maxlength="30" autocomplete="tel"></div>
-  <div><div class="lbl">Email／LINE ID</div><input type="text" id="email" maxlength="100" autocomplete="email"></div></div>
+  <div><div class="lbl">Email <span class="req">*</span></div><input type="email" id="email" maxlength="100" autocomplete="email" placeholder="報價單會寄到這裡"></div></div>
   <div class="lbl">方便聯絡時段</div><div class="chips" id="c_ct"></div>
   <div class="two" style="margin-top:4px"><div><div class="lbl">發票抬頭 <small>（需要公司發票再填）</small></div><input type="text" id="invTitle" maxlength="80"></div><div><div class="lbl">統一編號</div><input type="text" id="invTaxId" maxlength="8" inputmode="numeric" placeholder="8 碼數字"></div></div>
   <div class="lbl">其他需求或備註</div><textarea id="f_note" maxlength="1000" placeholder="例如：需要音響、想安排闖關活動、預計 10 點進場…"></textarea>
   <input class="hp" type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
   <label style="display:flex;gap:8px;margin-top:14px;font-size:14px;align-items:flex-start"><input type="checkbox" id="agree" style="margin-top:5px"> 我同意{VENUE['name']}使用以上資料與我聯絡並提供報價。</label></div>
  <div class="err" id="e1"></div><div class="cta"><button class="btn g" id="submit" type="button">送出需求單</button></div>
-</div><aside class="est side" id="est"><h3>怎麼進行</h3><ol class="howto"><li>送出需求單，拿到查詢碼</li><li>館方 2 個工作天內聯絡，確認檔期與細節</li><li>收到正式報價單，付訂金保留檔期</li><li>活動前一週確認流程與人數</li></ol><p class="nt" style="padding:0">10 人以上才能包場；9 人以下可直接購票入場。價格見上方價目表，正式報價以館方報價單為準。</p><p class="nt" style="padding:0">急件請直接來電 <a href="tel:0223660285">{VENUE['phone']}</a>（{VENUE['hours']}）</p></aside></div>
-<div id="s4" hidden><div class="done"><h3 style="color:var(--blue2);font-size:24px;margin:0 0 6px">已收到您的需求單</h3><p>詢問編號 <b id="okId"></b></p><p>請保存查詢碼，正式報價單完成後可用它下載：</p><div class="code" id="okCode"></div>
- <p><a class="btn o" id="okLink" href="/quote/">前往查詢頁</a></p><p class="note">館方會在 2 個工作天內與您聯絡。有填 Email 的話，查詢碼也會寄到您的信箱。</p></div></div>
+</div><aside class="est side" id="est"><h3>怎麼進行</h3><ol class="howto"><li>送出需求單</li><li>館方 2 個工作天內聯絡，確認檔期與細節</li><li>收到正式報價單，付訂金保留檔期</li><li>活動前一週確認流程與人數</li></ol><p class="nt" style="padding:0">10 人以上才能包場；9 人以下可直接購票入場。價格見上方價目表，正式報價以館方報價單為準。</p><p class="nt" style="padding:0">急件請直接來電 <a href="tel:0223660285">{VENUE['phone']}</a>（{VENUE['hours']}）</p></aside></div>
+<div id="s4" hidden><div class="done"><h3 style="color:var(--blue2);font-size:24px;margin:0 0 6px">已收到您的需求單</h3><p>詢問編號 <b id="okId"></b></p><p class="note">館方會在 2 個工作天內與您聯絡確認檔期；正式報價單會寄到您填的 Email。急件請來電 {VENUE['phone']}。</p></div></div>
 </div></section>"""
 
 def write(path, s):
@@ -168,23 +167,9 @@ for f in FLOORS:
     body += f'<section><div class="wrap"><h2>場館資訊與交通</h2>{info_html()}</div></section>' + footer()
     write(f['path'] + 'index.html', body)
 
-# ---------- 查詢頁 ----------
-q = head("查詢報價單｜公館運動館包場", "輸入 8 碼查詢碼，查看包場詢問的處理進度並下載正式報價單 PDF。", '/quote/', [crumbs('/quote/', '查詢報價單')]) + nav('/quote/') + f'''
-<section><div class="wrap" style="max-width:600px"><h2>查詢報價單</h2><p class="sub">輸入送出詢價時拿到的 8 碼查詢碼。</p>
-<div class="card"><div class="lbl">查詢碼</div><div style="display:flex;gap:8px"><input type="text" id="codeIn" maxlength="8" style="text-transform:uppercase;letter-spacing:3px" autocomplete="off" aria-label="查詢碼"><button class="btn" type="button" id="check">查詢</button></div><div id="res" style="margin-top:16px"></div></div>
-<p class="note">找不到查詢碼？請來電 {VENUE['phone']} 或寫信到 {VENUE['email']}，告訴我們聯絡人姓名即可。</p></div></section>
-<script>
-(function(){{var $=function(i){{return document.getElementById(i)}};var API="{API}";
-function lookup(){{var c=$('codeIn').value.toUpperCase().trim();if(!/^[A-Z0-9]{{8}}$/.test(c)){{$('res').innerHTML='<div class="err">請輸入 8 碼查詢碼。</div>';return}}$('check').disabled=true;$('res').textContent='查詢中…';
- fetch(API+'?action=quote&code='+c).then(function(r){{return r.json()}}).then(function(r){{$('check').disabled=false;if(!r.ok||!r.found){{$('res').innerHTML='<div class="err">找不到這個查詢碼，請確認後再試。</div>';return}}
-  var q=r.quote,d=function(s){{return s?String(s).slice(0,10):''}};
-  $('res').innerHTML='<p>詢問編號 <b>'+r.id+'</b>｜聯絡人 '+r.name+'</p><p>目前狀態：<span class="st">'+(r.status||'處理中')+'</span></p>'+(q?'<p>報價單 <b>'+q.no+'</b>（第 '+q.version+' 版）｜含稅總計 NT$ '+Number(q.total).toLocaleString()+'｜有效期至 '+d(q.validUntil)+'</p><div class="cta" style="justify-content:flex-start"><a class="btn g" href="'+API+'?action=pdf&code='+c+'&v='+q.version+'" target="_blank" rel="noopener">下載報價單 PDF</a></div>':'<p class="note">報價單準備中，完成後即可在這裡下載。</p>')}}).catch(function(){{$('check').disabled=false;$('res').innerHTML='<div class="err">查詢失敗，請稍後再試。</div>'}})}}
-$('check').onclick=lookup;$('codeIn').onkeydown=function(e){{if(e.key==='Enter')lookup()}};var h=location.hash.replace('#','').replace('quote=','');if(/^[A-Za-z0-9]{{8}}$/.test(h)){{$('codeIn').value=h.toUpperCase();lookup()}}}})();
-</script>''' + footer()
-write('/quote/index.html', q)
 
 # ---------- sitemap / robots / 404 / CNAME ----------
-pages = ['/', '/4f/', '/3f/', '/2f/', '/pool/', '/quote/']
+pages = ['/', '/4f/', '/3f/', '/2f/', '/pool/']
 write('/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod><priority>{"1.0" if p in ("/", "/4f/") else "0.7"}</priority></url>' for p in pages) + '</urlset>\n')
 write('/robots.txt', f'User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /tour/\nSitemap: {SITE}/sitemap.xml\n')
 write('/CNAME', SITE.replace('https://', '') + '\n')
