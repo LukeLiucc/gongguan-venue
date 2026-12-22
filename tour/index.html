@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<title>公館運動館 立體導覽</title>
+<meta name="robots" content="noindex,follow">
+<meta name="claude:search" content="臺北市公館運動館的立體導覽，可切換 4F 虛擬賽場、3F 運動特訓場、2F 體能基地與游泳館。拖曳旋轉、滑動縮放，點選設備會飛到該區並顯示照片與介紹。深藍底、像素風 3D 模型，也可切換為清晰畫面。場館導覽、樓層地圖、3D floor tour。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark;--navy:#0a2350;--deep:#071838;--blue:#0a84d6;--green:#8dc63f;--ink:#fff;--soft:#bcd0ee}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow:hidden}
+button,a{font:inherit;color:inherit;touch-action:manipulation}
+button{cursor:pointer;border:0}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<style>
+#stage{position:fixed;inset:0 0 66px;background:linear-gradient(#0d2c63,#071838)}
+#stage::after{content:"";position:absolute;inset:0 0 auto;height:150px;background:linear-gradient(#0a2350f2 35%,#0a235000);pointer-events:none}
+#stage canvas{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:none;cursor:grab;image-rendering:pixelated}
+#stage canvas.drag{cursor:grabbing}
+header{position:fixed;left:20px;top:16px;pointer-events:none}
+h1{margin:0;font-size:clamp(24px,3.4vw,36px);line-height:1.15;font-weight:800}
+header p{margin:4px 0 0;color:var(--soft);font-size:15px}
+#floors{display:flex;gap:4px;margin-top:10px;width:max-content;padding:4px;border-radius:12px;background:#071838b3;pointer-events:auto}
+#floors button{height:44px;min-width:52px;padding:0 14px;border-radius:9px;background:none;font-size:16px}
+#floors button:hover{background:#143a78}
+#floors [aria-pressed=true],#floors [aria-pressed=true]:hover{background:#fff;color:var(--navy);font-weight:700}
+#pins button{position:fixed;left:0;top:0;background:#fff;color:var(--navy);font-weight:700;font-size:14px;line-height:1;padding:9px 11px;border-radius:8px;white-space:nowrap;box-shadow:0 3px 0 #0005}
+#pins button::after{content:"";position:absolute;left:50%;top:100%;margin-left:-6px;border:6px solid transparent;border-top-color:#fff}
+#pins button.on{background:var(--green)}#pins button.on::after{border-top-color:var(--green)}
+#pins button.dot{width:22px;height:22px;padding:0;border-radius:50%;font-size:0;border:5px solid var(--blue)}
+#pins button.dot::after{display:none}
+#pins span{position:fixed;left:0;top:0;background:#0a2350d9;color:#fff;font-size:13px;line-height:1;padding:4px 6px;border-radius:5px;white-space:nowrap;pointer-events:none}
+#tools{position:fixed;right:16px;top:16px;display:flex;gap:8px}
+#tools button{height:44px;padding:0 14px;border-radius:10px;background:#143a78;font-size:15px}
+#tools button:hover{background:#1c4b98}
+nav{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;overflow-x:auto;background:var(--navy);scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;height:44px;padding:0 14px;border-radius:10px;background:#143a78;font-size:15px}
+nav button:hover{background:#1c4b98}
+nav button.on{background:#fff;color:var(--navy);font-weight:700}
+@media(min-width:1000px){nav{justify-content:center}}
+</style>
+<div id="stage"></div>
+<header><h1 id="h">4F 虛擬賽場</h1><p>臺北市公館運動館</p><div id="floors" role="group" aria-label="切換樓層"></div></header>
+<div id="pins"></div>
+<div id="tools"><button id="all" hidden>看全區</button><button id="style">切換清晰畫面</button></div>
+<style>
+#card{position:fixed;right:16px;top:76px;width:360px;max-height:calc(100% - 160px);overflow:auto;background:#fff;color:#10264d;border-radius:14px}
+#card img{display:block;width:100%;height:230px;object-fit:cover;background:#dde6f3}
+#card .t{padding:16px 18px 18px}
+#card h2{margin:0;font-size:24px;line-height:1.2}
+#card .en{color:#4d6288;font-size:14px;margin:2px 0 10px}
+#card p{margin:0 0 10px}
+#card .w{font-size:15px;border-top:1px solid #d5dfee;padding-top:10px}
+#card .row{display:flex;gap:8px;margin-top:14px}
+#card .row button,#card .row a{flex:1;height:44px;border-radius:10px;background:#e6eefa;display:grid;place-items:center;text-decoration:none;font-size:15px}
+#card .row a,#card .row .q{background:#0869ad;color:#fff;font-weight:700}
+.emb header p{display:none}
+#card.np h2{padding-right:52px}#card.np #x{background:#e6eefa;color:#10264d}
+#x{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;background:#071838d9;color:#fff;font-size:22px;line-height:1}
+@media(max-width:700px){
+#card{left:0;right:0;top:auto;bottom:calc(66px + env(safe-area-inset-bottom,0px));width:auto;max-height:52%;border-radius:14px 14px 0 0}
+#card img{height:150px}.open header p{display:none}#card .t{padding:12px 16px 14px}#card h2{font-size:21px}#card p{font-size:15px}
+#tools{top:auto;bottom:calc(78px + env(safe-area-inset-bottom,0px));right:12px}
+.open #tools #style{display:none}.open #tools{bottom:auto;top:14px}}
+</style>
+<article id="card" hidden aria-live="polite"><img id="im" alt=""><button id="x" aria-label="關閉">×</button>
+<div class="t"><h2 id="nm"></h2><p class="en" id="en"></p><p id="tx"></p><p class="w" id="wh"></p>
+<div class="row"><button id="pv">上一站</button><button id="nx">下一站</button><button id="qt" class="q" hidden>包場詢價</button><a id="site" href="https://tgsc.landseedsports.com" target="_blank" rel="noopener">場館官網</a></div></div></article>
+<nav id="nav" aria-label="設備列表"></nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>const FLOORS={};</script>
+<script src="f4.js"></script><script src="f3.js"></script><script src="f2.js"></script><script src="pool.js"></script>
+<script src="tour.js"></script>
+</body></html>

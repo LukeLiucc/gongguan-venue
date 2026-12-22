@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /tour/
+Sitemap: https://gongguan.ls-sport.tw/sitemap.xml

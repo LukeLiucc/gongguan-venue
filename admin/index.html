@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-api="https://script.google.com/macros/s/AKfycbybtbbwxcPmmDI1RZKgSCcps3g_az9CVPSRtbdUPUVXcIef40ZhG8bQog1lhUTgq0wCSQ/exec"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>包場詢問後台｜公館運動館</title>
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+body{background:#eef2f7}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.bar input[type=search]{flex:1 1 220px;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.bar select{width:auto;flex:0 1 170px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0}
+.kpi{background:#fff;border:1px solid var(--line);border-top:3px solid var(--blue2);border-radius:12px;padding:10px 14px;text-align:left;cursor:pointer}
+.kpi b{display:block;font-size:30px;color:var(--blue2);line-height:1.1}.kpi span{font-size:13px;color:var(--mut)}.kpi.hot{border-top-color:var(--green)}
+.chips2{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chips2 button{min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:#fff;font-size:14px}
+.chips2 button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.scroll{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px}
+table.l{border-collapse:collapse;width:100%;font-size:14px}
+table.l th,table.l td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.l th{color:var(--mut);white-space:nowrap;background:#f7f9fc;position:sticky;top:0}
+table.l tbody tr{cursor:pointer}table.l tbody tr:hover{background:#eef6fc}
+tr.due td:first-child{box-shadow:inset 4px 0 #c62828}.due-d{color:#c62828;font-weight:700}
+.stt{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;white-space:nowrap;background:#eef2f6}
+.stt[data-s="新詢問"]{background:#fff2cc}.stt[data-s="已報價"],.stt[data-s="洽談中"],.stt[data-s="已回覆"]{background:#d8ecfa}.stt[data-s="已訂金／成交"]{background:#dff2e1}.stt[data-s="未成交"]{background:#f1e0e0}
+dialog{border:0;border-radius:14px;padding:0;width:min(980px,96vw);max-height:92vh;background:#fff;color:var(--ink)}
+dialog::backdrop{background:rgba(5,15,30,.55)}
+.dh{position:sticky;top:0;background:#fff;padding:14px 18px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;z-index:1}
+.dh h2{margin:0;font-size:20px;flex:1}
+.db{padding:14px 18px}
+.df{position:sticky;bottom:0;background:#fff;padding:12px 18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+fieldset{border:0;padding:0;margin:0 0 18px}legend{font-weight:700;color:var(--blue2);margin-bottom:8px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px 14px}.g .w{grid-column:1/-1}
+label.f{display:block;font-size:13px;color:var(--mut)}label.f>*{margin-top:4px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;margin:0}.kv dt{color:var(--mut)}.kv dd{margin:0;white-space:pre-wrap}
+.plan{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:#fbfcfe}
+.plan .ph{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}.plan .ph b{flex:1;font-size:16px}
+.calc{background:#eef5fb;border-radius:10px;padding:8px 12px;font-size:13px;white-space:pre-wrap;margin-top:8px}
+.qrow{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.mini{min-height:36px;padding:0 12px;font-size:14px;border-radius:8px;background:#e6eefa;color:var(--ink)}
+.mini.d{color:#c62828}
+.login{max-width:420px;margin:60px auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px}
+.rt{width:100%;border-collapse:collapse;font-size:14px}.rt td,.rt th{padding:6px;border-bottom:1px solid var(--line)}.rt input{min-height:36px;padding:4px 8px;width:100px;text-align:right}
+@media(max-width:700px){table.l thead{display:none}table.l tr{display:grid;padding:8px 0}table.l td{border:0;padding:3px 10px;padding-left:7.5em;position:relative}table.l td::before{content:attr(data-l);position:absolute;left:10px;color:var(--mut)}tr.due td:first-child{box-shadow:none}tr.due{box-shadow:inset 4px 0 #c62828}}
+</style></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="/admin/">包場詢問後台<small>公館運動館</small></a><nav class="menu"><a href="/4f/" target="_blank" rel="noopener">前台</a><a href="https://docs.google.com/spreadsheets/d/1ps7bhTaNGr91GkChQZXnrHkQPnHH4rhfdaVo9AlLiEc/edit" target="_blank" rel="noopener">資料表</a><a href="#" id="rateBtn">價目表</a><a href="#" id="optBtn">下拉選單</a><a href="#" id="outBtn">登出</a></nav></div></header>
+<main class="wrap">
+<div class="login" id="login"><h2 style="font-size:20px">登入後台</h2><p class="note">密碼在 Google Sheet「設定」分頁的「後台密碼」。</p><label class="f">後台密碼<input type="password" id="pw" autocomplete="current-password"></label><label class="f" style="margin-top:10px">你的名字（產生報價單時會印成承辦人）<input type="text" id="me" placeholder="例：洪嘉鍇"></label><div class="cta"><button class="btn" id="loginBtn">登入</button></div><div class="err" id="loginErr"></div></div>
+<div id="app" hidden>
+<div class="kpis"><button class="kpi" data-k="全部"><b id="k1">–</b><span>總詢問</span></button><button class="kpi hot" data-k="新詢問"><b id="k2">–</b><span>新詢問</span></button><button class="kpi hot" data-k="待報價"><b id="k3">–</b><span>待報價</span></button><button class="kpi hot" data-k="待追蹤"><b id="k4">–</b><span>追蹤到期</span></button><button class="kpi" data-k="處理中"><b id="k5">–</b><span>處理中</span></button></div>
+<div class="bar"><input id="q" type="search" placeholder="搜尋姓名、單位、電話、編號…" aria-label="搜尋"><select id="fOwner" aria-label="負責人"><option value="">全部負責人</option></select><select id="fSort" aria-label="排序"><option value="new">最新詢問在前</option><option value="follow">追蹤日最近在前</option></select><button class="btn o" id="reload">重新整理</button><button class="btn o" id="copyBtn">複製全部（貼 Excel）</button><button class="btn" id="addBtn">＋ 手動新增</button></div>
+<div class="chips2" id="chips"></div>
+<div class="scroll"><table class="l" id="tbl"><thead><tr><th>編號</th><th>詢問時間</th><th>聯絡人／單位</th><th>電話</th><th>人數・時長</th><th>方案</th><th>參考金額</th><th>狀態</th><th>下次追蹤</th><th>負責人</th><th>報價單</th></tr></thead><tbody id="rows"></tbody></table><div id="empty" class="note" style="padding:30px;text-align:center" hidden></div></div>
+</div></main>
+
+<dialog id="dlg"><div class="dh"><h2 id="dt">詢問</h2><span class="stt" id="dst"></span><button class="mini" id="xBtn" aria-label="關閉">✕</button></div>
+<div class="db">
+<fieldset><legend>客戶與需求</legend><dl class="kv" id="kv"></dl></fieldset>
+<fieldset><legend>處理進度</legend><div class="g">
+<label class="f">負責人<select id="f_owner"></select></label><label class="f">處理狀態<select id="f_status"></select></label><label class="f">下次追蹤日<input type="date" id="f_follow"></label><label class="f">未成交原因<select id="f_lost"></select></label>
+<label class="f">已聯絡日<input type="date" id="f_contact"></label>
+<label class="f w">處理紀錄<textarea id="f_notes" placeholder="每次聯絡加一行，例：12/22 已電話說明價格"></textarea></label></div>
+<div class="cta" style="justify-content:flex-start;margin-top:8px"><button class="mini" id="stamp">＋ 加今天日期</button><button class="btn s" id="saveBtn">儲存處理進度</button></div></fieldset>
+<fieldset><legend>方案與報價</legend><div id="plans"></div><button class="mini" id="addPlan">＋ 新增方案</button></fieldset>
+<fieldset><legend>報價單</legend><div id="quotes"></div>
+<div class="g" style="margin-top:10px"><label class="f">用哪個方案<select id="q_seq"></select></label><label class="f">報價單備註<input type="text" id="q_note" placeholder="印在報價單備註欄"></label><label class="f" style="align-self:end"><span style="display:flex;gap:6px;align-items:center;min-height:44px"><input type="checkbox" id="q_mail" style="width:20px;height:20px"> 同時寄給客戶</span></label></div>
+<div class="cta" style="justify-content:flex-start"><button class="btn g" id="mkQuote">產生正式報價單 PDF</button><span class="note" id="qmsg"></span></div></fieldset>
+</div></dialog>
+
+<dialog id="rdlg"><div class="dh"><h2>4F 價目表</h2><button class="mini" id="rx">✕</button></div><div class="db" id="rbody"></div><div class="df"><button class="btn o" id="rcancel">取消</button><button class="btn" id="rsave">儲存價目表</button></div></dialog>
+<dialog id="odlg"><div class="dh"><h2>下拉選單</h2><button class="mini" id="ox">✕</button></div><div class="db"><p class="note">每行一個選項，改完儲存，前後台都會更新。</p><div class="g" id="ogrid"></div></div><div class="df"><button class="btn o" id="ocancel">取消</button><button class="btn" id="osave">儲存</button></div></dialog>
+<div id="toast" class="toast" role="status"></div>
+<script src="/assets/calc.js"></script>
+<script>
+(function(){
+const API=document.documentElement.dataset.api,$=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mny=n=>Math.round(Number(n)||0).toLocaleString('en-US');
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2400)};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const ymd=v=>{if(!v)return'';if(/^\d{4}-\d{2}-\d{2}T/.test(v)){const d=new Date(v);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}return String(v).slice(0,16)};
+const md=v=>ymd(v).slice(5).replace('-','/');
+const DONE=['已訂金／成交','未成交'];
+let KEY=localStorage.gqKey||'',ME=localStorage.gqMe||'',D={inquiries:[],plans:[],quotes:[],options:{},rates:null,settings:{}},fStatus='處理中',cur=null;
+const get=p=>fetch(API+'?'+new URLSearchParams(p)).then(r=>r.json());
+const post=b=>fetch(API,{method:'POST',body:JSON.stringify(Object.assign({key:KEY},b))}).then(r=>r.json());
+async function load(){const r=await get({action:'admin_list',key:KEY});if(!r.ok){localStorage.gqKey='';KEY='';$('app').hidden=true;$('login').hidden=false;$('loginErr').textContent=r.error||'登入失敗';return false}D=r;$('login').hidden=true;$('app').hidden=false;fill();render();return true}
+$('loginBtn').onclick=async()=>{KEY=$('pw').value.trim();ME=$('me').value.trim();localStorage.gqKey=KEY;localStorage.gqMe=ME;$('loginErr').textContent='';await load()};
+$('pw').onkeydown=e=>{if(e.key==='Enter')$('loginBtn').click()};
+$('outBtn').onclick=e=>{e.preventDefault();localStorage.gqKey='';location.reload()};
+$('reload').onclick=load;
+if(KEY){$('me').value=ME;load()}
+const isDue=d=>d['下次追蹤日']&&ymd(d['下次追蹤日'])<=today()&&!DONE.includes(d['處理狀態']);
+const open_=d=>!DONE.includes(d['處理狀態'])&&d['處理狀態']!=='暫緩';
+const hasQuote=d=>D.quotes.some(q=>q['詢問編號']===d['詢問編號']&&q['狀態']!=='作廢');
+const plansOf=id=>D.plans.filter(p=>p['詢問編號']===id).sort((a,b)=>a['方案序']-b['方案序']);
+function match(d,k){if(k==='全部')return true;if(k==='處理中')return open_(d);if(k==='待追蹤')return isDue(d);if(k==='待報價')return open_(d)&&!hasQuote(d);return d['處理狀態']===k}
+function fill(){const o=D.options;const owners=[...new Set([...(o['負責人']||[]),...D.inquiries.map(i=>i['負責人']).filter(Boolean)])];
+ $('fOwner').innerHTML='<option value="">全部負責人</option>'+owners.map(x=>`<option>${esc(x)}</option>`).join('');
+ $('f_owner').innerHTML='<option value="">—</option>'+owners.map(x=>`<option>${esc(x)}</option>`).join('');
+ $('f_status').innerHTML=(o['處理狀態']||[]).map(x=>`<option>${esc(x)}</option>`).join('');
+ $('f_lost').innerHTML='<option value="">—</option>'+(o['未成交原因']||[]).map(x=>`<option>${esc(x)}</option>`).join('');
+ const all=['處理中','新詢問','待報價','待追蹤','全部',...(o['處理狀態']||[]).filter(x=>x!=='新詢問')];
+ $('chips').innerHTML=all.map(k=>`<button data-k="${esc(k)}" aria-pressed="${k===fStatus}">${esc(k)} ${D.inquiries.filter(d=>match(d,k)).length}</button>`).join('')}
+function render(){const q=$('q').value.trim().toLowerCase(),ow=$('fOwner').value,so=$('fSort').value;
+ let v=D.inquiries.filter(d=>match(d,fStatus)&&(!ow||d['負責人']===ow)&&(!q||JSON.stringify(d).toLowerCase().includes(q)));
+ v.sort((a,b)=>so==='new'?String(b['詢問編號']).localeCompare(String(a['詢問編號'])):String(ymd(a['下次追蹤日'])||'9999').localeCompare(String(ymd(b['下次追蹤日'])||'9999')));
+ $('rows').innerHTML=v.map(d=>{const ps=plansOf(d['詢問編號']),qs=D.quotes.filter(x=>x['詢問編號']===d['詢問編號']&&x['狀態']!=='作廢');return `<tr data-id="${esc(d['詢問編號'])}" class="${isDue(d)?'due':''}" tabindex="0">
+<td data-l="編號">${esc(d['詢問編號'])}</td><td data-l="詢問時間">${esc(ymd(d['詢問時間']))}</td><td data-l="聯絡人"><b>${esc(d['聯絡人'])}</b>${d['單位／公司']?`<br><span class="note">${esc(d['單位／公司'])}</span>`:''}</td><td data-l="電話">${esc(d['電話'])}</td>
+<td data-l="人數">${d['預估人數']?d['預估人數']+' 人':''}${d['使用時長（小時）']?'・'+d['使用時長（小時）']+' 小時':''}</td><td data-l="方案">${ps.map(p=>esc(p['使用方式']+(p['場地規模']?'・'+p['場地規模']:'')+(p['日別']?'・'+p['日別']:''))).join('<br>')}</td>
+<td data-l="參考金額">${ps.map(p=>mny(p['金額（未稅）'])).join('<br>')}</td><td data-l="狀態"><span class="stt" data-s="${esc(d['處理狀態'])}">${esc(d['處理狀態'])}</span></td><td data-l="下次追蹤" class="${isDue(d)?'due-d':''}">${esc(md(d['下次追蹤日']))}</td><td data-l="負責人">${esc(d['負責人'])}</td><td data-l="報價單">${qs.map(x=>esc(x['報價單編號'])).join('<br>')}</td></tr>`}).join('');
+ $('empty').hidden=v.length>0;$('empty').textContent=D.inquiries.length?'沒有符合條件的詢問。':'還沒有詢問。';
+ $('k1').textContent=D.inquiries.length;$('k2').textContent=D.inquiries.filter(d=>d['處理狀態']==='新詢問').length;$('k3').textContent=D.inquiries.filter(d=>match(d,'待報價')).length;$('k4').textContent=D.inquiries.filter(isDue).length;$('k5').textContent=D.inquiries.filter(open_).length;
+ fill()}
+['q','fOwner','fSort'].forEach(i=>$(i).addEventListener('input',render));
+document.querySelector('.kpis').onclick=e=>{const b=e.target.closest('.kpi');if(b){fStatus=b.dataset.k;render()}};
+$('chips').onclick=e=>{const b=e.target.closest('[data-k]');if(b){fStatus=b.dataset.k;render()}};
+$('rows').onclick=e=>{const r=e.target.closest('tr');if(r)openD(D.inquiries.find(i=>i['詢問編號']===r.dataset.id))};
+$('rows').onkeydown=e=>{if(e.key==='Enter'){const r=e.target.closest('tr');if(r)openD(D.inquiries.find(i=>i['詢問編號']===r.dataset.id))}};
+/* ---- 詳細 ---- */
+function openD(d){cur=d;$('dt').textContent=d['詢問編號']+'　'+d['聯絡人']+(d['單位／公司']?'（'+d['單位／公司']+'）':'');$('dst').textContent=d['處理狀態'];$('dst').dataset.s=d['處理狀態'];
+ const L=[['詢問時間',ymd(d['詢問時間'])],['管道',d['詢問管道']],['電話',d['電話']],['Email／LINE',d['Email／LINE']],['方便聯絡',d['方便聯絡時間']],['發票',[d['發票抬頭'],d['統一編號']].filter(Boolean).join('　')],['活動類型',d['活動類型']],['人數・時長',[d['預估人數']&&d['預估人數']+' 人',d['使用時長（小時）']&&d['使用時長（小時）']+' 小時'].filter(Boolean).join('・')],['預計時間',[d['預計季度'],d['預計日期'],d['星期偏好'],d['時段偏好']].filter(Boolean).join('｜')],['預算',d['預算']],['客戶備註',d['客戶備註']],['查詢碼',d['查詢碼']]];
+ $('kv').innerHTML=L.filter(x=>x[1]).map(x=>`<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join('');
+ $('f_owner').value=d['負責人']||'';$('f_status').value=d['處理狀態']||'新詢問';$('f_follow').value=ymd(d['下次追蹤日']).slice(0,10);$('f_lost').value=d['未成交原因']||'';$('f_contact').value=ymd(d['已聯絡日']).slice(0,10);$('f_notes').value=d['處理紀錄']||'';
+ drawPlans();drawQuotes();$('q_note').value='';$('qmsg').textContent='';$('dlg').showModal()}
+$('xBtn').onclick=()=>$('dlg').close();
+$('stamp').onclick=()=>{const t=$('f_notes');t.value=(t.value?t.value.replace(/\s+$/,'')+'\n':'')+md(today())+' ';t.focus()};
+$('saveBtn').onclick=async()=>{const f={'負責人':$('f_owner').value,'處理狀態':$('f_status').value,'下次追蹤日':$('f_follow').value,'未成交原因':$('f_lost').value,'已聯絡日':$('f_contact').value,'處理紀錄':$('f_notes').value};
+ const r=await post({action:'admin_update',id:cur['詢問編號'],fields:f});if(!r.ok)return toast(r.error||'儲存失敗');Object.assign(cur,f);$('dst').textContent=f['處理狀態'];$('dst').dataset.s=f['處理狀態'];toast('已儲存');render()};
+const OPTL=k=>D.options[k]||[];
+function planHTML(p,i){const ex=String(p['加購項目']||'').split('、').filter(Boolean);const sel=(k,list,v)=>`<label class="f">${k}<select data-k="${k}">${['',...list].map(x=>`<option value="${esc(x)}"${x===v?' selected':''}>${x||'—'}</option>`).join('')}</select></label>`;
+ return `<div class="plan" data-seq="${p['方案序']}"><div class="ph"><b>方案 ${p['方案序']}${p['客戶選定']===true||p['客戶選定']==='TRUE'?'　✓ 客戶選定':''}</b><span class="note">${esc(p['金額來源']||'')}${p['報價日期']?'・報價 '+ymd(p['報價日期']).slice(0,10):''}</span><button class="mini d" data-del>刪除</button></div>
+ <div class="g">${sel('使用方式',OPTL('使用方式'),p['使用方式'])}${sel('日別',['平日','假日'],p['日別'])}${sel('活動性質',['商業','體育'],p['活動性質'])}${sel('場地規模',OPTL('場地規模'),p['場地規模'])}
+ <label class="f">人數<input type="number" data-k="人數" min="0" value="${esc(p['人數'])}"></label><label class="f">使用時長（小時）<input type="number" data-k="使用時長（小時）" min="0" step="0.5" value="${esc(p['使用時長（小時）'])}"></label><label class="f">場佈撤場時數<input type="number" data-k="場佈撤場時數" min="0" value="${esc(p['場佈撤場時數'])}"></label><label class="f">加派工作人員<input type="number" data-k="加派工作人員" min="0" value="${esc(p['加派工作人員'])}"></label>
+ <div class="w"><span class="note">加購項目</span><div class="chips">${OPTL('加購項目').map(x=>`<label class="chip"><input type="checkbox" value="${esc(x)}"${ex.includes(x)?' checked':''}><span>${esc(x)}</span></label>`).join('')}</div></div>
+ <label class="f">報價金額（未稅，留白＝用自動試算）<input type="number" data-k="金額" min="0" step="100" value="${p['金額來源']==='館方調整'?esc(p['金額（未稅）']):''}" placeholder="自動"></label><label class="f">方案說明<input type="text" data-k="方案說明" value="${esc(p['方案說明'])}"></label>
+ <label class="f" style="align-self:end"><span style="display:flex;gap:6px;align-items:center;min-height:44px"><input type="checkbox" data-k="客戶選定" style="width:20px;height:20px"${p['客戶選定']===true||p['客戶選定']==='TRUE'?' checked':''}> 客戶選定</span></label></div>
+ <div class="calc" data-calc>${esc(p['試算明細']||'')}</div><div class="cta" style="justify-content:flex-start;margin-top:8px"><button class="mini" data-calcbtn>重新試算</button><button class="btn s" data-save>儲存方案</button></div></div>`}
+function readPlan(el){const g=k=>el.querySelector(`[data-k="${k}"]`).value;return {mode:g('使用方式'),day:g('日別'),purpose:g('活動性質'),size:g('場地規模'),people:+g('人數')||0,dur:+g('使用時長（小時）')||0,setupH:+g('場佈撤場時數')||0,staff:+g('加派工作人員')||0,extras:[...el.querySelectorAll('.chips input:checked')].map(i=>i.value),note:g('方案說明'),chosen:el.querySelector('[data-k="客戶選定"]').checked}}
+function drawPlans(){const ps=plansOf(cur['詢問編號']);$('plans').innerHTML=ps.map(planHTML).join('')||'<p class="note">還沒有方案，按「新增方案」。</p>';
+ $('q_seq').innerHTML=ps.map(p=>`<option value="${p['方案序']}">方案 ${p['方案序']}（${mny(p['金額（未稅）'])}）</option>`).join('');
+ $('plans').querySelectorAll('.plan').forEach(el=>{const seq=+el.dataset.seq;
+  el.querySelector('[data-calcbtn]').onclick=()=>{const c=calcQuote(D.rates,readPlan(el));el.querySelector('[data-calc]').textContent=c.L.map(l=>l[0]+'：'+l[2]+' = '+mny(l[1])).join('\n')+'\n合計 '+mny(c.t)+' 元（未稅）'+(c.N.length?'\n註：'+c.N.join('；'):'')};
+  el.querySelector('[data-save]').onclick=async()=>{const amt=el.querySelector('[data-k="金額"]').value;const r=await post({action:'admin_plan',id:cur['詢問編號'],seq,plan:readPlan(el),amount:amt===''?undefined:+amt});if(!r.ok)return toast(r.error||'儲存失敗');toast('方案已儲存');await load();cur=D.inquiries.find(i=>i['詢問編號']===cur['詢問編號']);drawPlans()};
+  el.querySelector('[data-del]').onclick=async()=>{if(!confirm('刪除方案 '+seq+'？'))return;const r=await post({action:'admin_plan',id:cur['詢問編號'],seq,plan:readPlan(el),remove:true});if(!r.ok)return toast(r.error);await load();cur=D.inquiries.find(i=>i['詢問編號']===cur['詢問編號']);drawPlans()}})}
+$('addPlan').onclick=async()=>{const base=plansOf(cur['詢問編號']).slice(-1)[0];const plan=base?{mode:base['使用方式'],day:base['日別'],purpose:base['活動性質'],size:base['場地規模'],people:base['人數'],dur:base['使用時長（小時）'],setupH:base['場佈撤場時數'],staff:base['加派工作人員'],extras:String(base['加購項目']||'').split('、').filter(Boolean)}:{mode:'原設施包場',day:'平日',people:cur['預估人數']||20,dur:cur['使用時長（小時）']||2,extras:[]};
+ const r=await post({action:'admin_plan',id:cur['詢問編號'],plan});if(!r.ok)return toast(r.error);toast('已新增方案 '+r.seq);await load();cur=D.inquiries.find(i=>i['詢問編號']===cur['詢問編號']);drawPlans()};
+function drawQuotes(){const qs=D.quotes.filter(x=>x['詢問編號']===cur['詢問編號']).sort((a,b)=>b['版本']-a['版本']);
+ $('quotes').innerHTML=qs.map(x=>`<div class="qrow"><b>${esc(x['報價單編號'])}</b><span>第 ${esc(x['版本'])} 版・方案 ${esc(x['方案序'])}</span><span>含稅 ${mny(x['含稅總計'])}</span><span>有效至 ${esc(ymd(x['有效期至']).slice(0,10))}</span><span class="stt" data-s="${x['狀態']==='有效'?'已報價':''}">${esc(x['狀態'])}</span><a class="mini" href="${API}?action=pdf&code=${esc(cur['查詢碼'])}&v=${esc(x['版本'])}" target="_blank" rel="noopener">PDF</a><a class="mini" href="${esc(x['Google 文件連結'])}" target="_blank" rel="noopener">Google 文件</a></div>`).join('')||'<p class="note">尚未產生報價單。</p>'}
+$('mkQuote').onclick=async()=>{const b=$('mkQuote');if(!$('q_seq').value)return toast('請先建立方案');b.disabled=true;$('qmsg').textContent='產生中（約 10 秒）…';
+ const r=await post({action:'admin_quote',id:cur['詢問編號'],seq:+$('q_seq').value,note:$('q_note').value,by:ME,sendMail:$('q_mail').checked});b.disabled=false;
+ if(!r.ok){$('qmsg').textContent='';return toast(r.error||'失敗')}$('qmsg').textContent='已產生 '+r.no+'，含稅 '+mny(r.total)+'，有效至 '+r.validUntil+($('q_mail').checked?'，已寄給客戶':'');await load();cur=D.inquiries.find(i=>i['詢問編號']===cur['詢問編號']);drawQuotes();$('dst').textContent=cur['處理狀態'];$('f_status').value=cur['處理狀態']};
+/* ---- 手動新增（電話進來的詢問）---- */
+$('addBtn').onclick=async()=>{const name=prompt('聯絡人姓名');if(!name)return;const phone=prompt('電話')||'';const r=await post({action:'submit',name,phone,email:'',plans:[{mode:'原設施包場',day:'平日',people:20,dur:2,extras:[]}],note:'後台手動新增（'+(ME||'館方')+'）'});if(!r.ok)return toast(r.error);await load();const d=D.inquiries.find(i=>i['詢問編號']===r.id);if(d){await post({action:'admin_update',id:r.id,fields:{'詢問管道':'電話','負責人':ME}});await load();openD(D.inquiries.find(i=>i['詢問編號']===r.id))}};
+/* ---- 價目表 ---- */
+$('rateBtn').onclick=e=>{e.preventDefault();const R=D.rates,P=R.p;const row=(l,k,s)=>`<tr><td>${l}</td><td><input data-p="${k}" type="number" step="${s||1}" value="${P[k]}"></td></tr>`;
+ $('rbody').innerHTML=`<div class="pricegrid"><div><h3>參數</h3><table class="rt">${row('每節小時','slotH',.5)}${row('最少節數','minSlots')}${row('須包場人數門檻','mustP')}${row('門票單價','ticket')}${row('門票每場分鐘','ticketMin')}${row('原設施包場保證金','depOrig')}${row('半天小時','halfH')}${row('整天倍率','fullMul',.1)}${row('超時倍率','otMul',.1)}${row('場佈撤場倍率','setupMul',.1)}${row('飲食清潔費','cleanFee')}${row('工作人員每人每小時','staffHr')}</table></div>
+ <div><h3>原設施包場級距</h3><table class="rt"><tr><th>下限</th><th>上限</th><th>每節</th><th>含人員</th></tr>${R.tiers.map((t,i)=>`<tr><td><input data-t="${i}.min" type="number" value="${t.min}"></td><td><input data-t="${i}.max" type="number" value="${t.max}"></td><td><input data-t="${i}.price" type="number" value="${t.price}"></td><td><input data-t="${i}.staff" type="number" value="${t.staff}"></td></tr>`).join('')}</table>
+ <h3 style="margin-top:14px">場租費（半天）</h3><table class="rt"><tr><th>規模</th><th>席次</th><th>平日商業</th><th>平日體育</th><th>假日商業</th><th>假日體育</th><th>保證金</th></tr>${Object.keys(R.ev).map(k=>`<tr><td>${k}</td>${['seats','wc','ws','hc','hs','dep'].map(f=>`<td><input data-e="${k}.${f}" type="number" value="${R.ev[k][f]}"></td>`).join('')}</tr>`).join('')}</table></div></div><p class="note">租借須知文字請直接到 Google Sheet「價目表4F」改。</p>`;
+ $('rdlg').showModal()};
+$('rx').onclick=$('rcancel').onclick=()=>$('rdlg').close();
+$('rsave').onclick=async()=>{const R=JSON.parse(JSON.stringify(D.rates));$('rbody').querySelectorAll('[data-p]').forEach(i=>R.p[i.dataset.p]=+i.value);$('rbody').querySelectorAll('[data-t]').forEach(i=>{const[a,b]=i.dataset.t.split('.');R.tiers[+a][b]=+i.value});$('rbody').querySelectorAll('[data-e]').forEach(i=>{const[a,b]=i.dataset.e.split('.');R.ev[a][b]=+i.value});
+ const r=await post({action:'admin_rates',rates:R});if(!r.ok)return toast(r.error);D.rates=r.rates;$('rdlg').close();toast('價目表已儲存')};
+/* ---- 選項 ---- */
+$('optBtn').onclick=e=>{e.preventDefault();const ks=Object.keys(D.options);$('ogrid').innerHTML=ks.map((k,i)=>`<label class="f">${esc(k)}<textarea id="o_${i}" rows="7">${esc((D.options[k]||[]).join('\n'))}</textarea></label>`).join('');$('odlg').showModal()};
+$('ox').onclick=$('ocancel').onclick=()=>$('odlg').close();
+$('osave').onclick=async()=>{const ks=Object.keys(D.options),lists={};ks.forEach((k,i)=>lists[k]=$('o_'+i).value.split('\n').map(s=>s.trim()).filter(Boolean));const r=await post({action:'admin_options',lists});if(!r.ok)return toast(r.error);$('odlg').close();toast('選單已更新');load()};
+/* ---- 複製 ---- */
+$('copyBtn').onclick=async()=>{if(!D.inquiries.length)return;const H=Object.keys(D.inquiries[0]).filter(k=>k!=='_row');const t=[H.join('\t'),...D.inquiries.map(d=>H.map(k=>String(d[k]??'').replace(/[\t\n\r]+/g,' ')).join('\t'))].join('\n');try{await navigator.clipboard.writeText(t);toast('已複製，可貼到 Excel')}catch(e){toast('瀏覽器不允許複製')}};
+})();
+</script></body></html>
