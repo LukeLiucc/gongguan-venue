@@ -178,3 +178,6 @@ footer a{color:#fff}
 .tourhint{text-align:center;padding:12px 0 0}
 footer{background:#1d2a3a}
 @media(max-width:700px){.hero3t h1{font-size:24px}.intro>.wrap>p br{display:none}}
+.brand img{height:40px;width:auto;display:block}
+@media(max-width:700px){.brand img{height:30px}}
+.flogo{height:34px;width:auto;margin-bottom:10px}

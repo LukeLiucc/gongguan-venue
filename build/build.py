@@ -29,11 +29,11 @@ def head(title, desc, path, ld=None, noindex=False, extra=''):
 def nav(cur):
     links = [('/', '首頁'), ('/#tour3d', '全館 3D 導覽')]
     a = ''.join(f'<a href="{p}"{" class=on" if p == cur else ""}>{t}</a>' for p, t in links)
-    return f'''<header class="top"><div class="wrap"><a class="brand" href="/">公館運動館<small>TAIPEI GONGGUAN SPORTS CENTER</small></a>
+    return f'''<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/assets/img/logo.png" alt="聯新國際體育 公館運動館" width="360" height="39"></a>
 <nav class="menu" aria-label="主選單">{a}<a class="cta" href="/#inquiry">包場詢價</a></nav></div></header>'''
 
 def footer():
-    return f'''<footer><div class="wrap"><b style="color:#fff">{VENUE['name']}</b>｜{VENUE['company']}<br>{VENUE['address']}｜電話 <a href="tel:{VENUE['phone'].replace('-', '')}">{VENUE['phone']}</a>｜<a href="mailto:{VENUE['email']}">{VENUE['email']}</a>｜LINE {VENUE['line']}｜{VENUE['hours']}<br>
+    return f'''<footer><div class="wrap"><img class="flogo" src="/assets/img/logo-white.png" alt="聯新國際體育 公館運動館" width="320" height="35"><br>{VENUE['company']}<br>{VENUE['address']}｜電話 <a href="tel:{VENUE['phone'].replace('-', '')}">{VENUE['phone']}</a>｜<a href="mailto:{VENUE['email']}">{VENUE['email']}</a>｜LINE {VENUE['line']}｜{VENUE['hours']}<br>
 <a href="{VENUE['site']}" rel="noopener">場館官網</a>・<a href="/4f/#price">4F 包場價目</a></div></footer>
 <div id="toast" class="toast" role="status"></div>
 <script src="/assets/calc.js"></script><script src="/assets/site.js"></script></body></html>'''
