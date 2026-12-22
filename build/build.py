@@ -140,6 +140,7 @@ home = head(home_title, home_desc, '/', [venue_ld(), offers_ld(), faq_ld()]) + n
 <h2 class="q">企業團建、家庭日、校外教學，怎麼辦才能每個人都玩得到？</h2>
 <p>公館運動館 4F 虛擬賽場把賽車、摩托車、自行車、划船、棒球、匹克球、熱舞、滑板和電競放在同一層，<br>不用體力門檻、下雨照辦，10 人到 230 人都排得進來，館方配工作人員帶玩，不用自己想流程。</p>
 <p>原設施包場：整層只留給你們這一團，依人數級距計價、每節 2 小時。<br>撤場辦活動：把設備撤到旁邊，當 230 席的活動場地辦講座、記者會、尾牙或賽事。</p>
+<figure class="wide"><img src="/tour/led-2.jpg" alt="公館運動館 4F 407 吋 LED 大螢幕舞台" loading="lazy"><figcaption>407 吋 LED 大螢幕與長條舞台，賽事轉播、記者會、頒獎都在這裡</figcaption></figure>
 <div class="grid cap">{''.join(f'<article class="item"><img src="/tour/{it["id"]}-2.jpg" alt="{E(VENUE["name"])} {E(it["n"])}" loading="lazy"><p><b>{E(it["n"])}</b><br>{E(it["d"][0])}</p></article>' for it in f4['items'])}</div>
 <div class="cta c"><a class="btn g big" href="#inquiry">填寫需求單，由專人聯繫</a></div>
 </div></section>
@@ -159,7 +160,7 @@ home = head(home_title, home_desc, '/', [venue_ld(), offers_ld(), faq_ld()]) + n
 <h2 class="kicker">3D 場館導覽</h2>
 <h2 class="q">想先看環境再決定？在線上走一圈</h2>
 <p>4F 虛擬賽場、3F 運動特訓場、2F 體能基地、游泳館都能切換，點設備看照片與介紹。</p></div>
-<div class="tourbox"><iframe id="tour" src="/tour/?v=6#4f" title="公館運動館 3D 立體導覽" loading="lazy" allow="fullscreen"></iframe></div>
+<div class="tourbox"><iframe id="tour" src="/tour/?v=7#4f" title="公館運動館 3D 立體導覽" loading="lazy" allow="fullscreen"></iframe></div>
 <div class="tourhint">拖曳旋轉、滑動縮放；導覽左上角可切換樓層。</div></section>
 <section class="intro"><div class="wrap">
 <h2 class="kicker">常見問題</h2>
