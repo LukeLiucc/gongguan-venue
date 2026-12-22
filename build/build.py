@@ -130,15 +130,31 @@ def write(path, s):
     open(full, 'w', encoding='utf-8').write(s)
 
 # ---------- 首頁 ----------
-home_title = "公館運動館｜3D 場館導覽、4F 虛擬運動包場與企業團建場地"
-home_desc = "臺北市公館運動館 3D 立體導覽：4F 虛擬賽場、3F 運動特訓場、2F 體能基地、游泳館。4F 賽車模擬器、電競基地等九項虛擬運動可整層包場，企業團建、家庭日、校外教學線上試算與詢價。"
 fc = ''.join(f'<a class="fc" href="{f["path"]}"><img src="/tour/{f["hero"]}.jpg" alt="{E(f["name"])}" loading="lazy"><span class="tag">{E(f["tab"])}</span><div class="t"><b>{E(f["name"])}</b><span>{E(f["en"])}・{len(f["items"])} 個區域</span></div></a>' for f in FLOORS)
 f4 = FLOORS[0]
-home = head(home_title, home_desc, '/', [venue_ld(), faq_ld()]) + nav('/') + tour('4f', '公館運動館 3D 場館導覽', '4F 虛擬賽場、3F 運動特訓場、2F 體能基地、游泳館。4F 九項虛擬運動與電競基地可以整層包場，企業團建、家庭日、校外教學都適合。') + f'''
-<section class="alt"><div class="wrap"><h2>4F 虛擬賽場包場</h2><p class="sub">{E(f4['intro'])}</p>{items_html(f4, True)}<div class="cta" style="justify-content:center;margin-top:26px"><a class="btn g" href="/4f/#inquiry">4F 包場線上詢價</a><a class="btn o" href="/4f/#price">看包場價目</a></div></div></section>
+home_title = "公館運動館企業團建・包場｜台北虛擬運動場地、賽車模擬器、電競基地"
+home_desc = "台北公館運動館 4F 虛擬賽場整層包場：賽車模擬器、電競基地、虛擬自行車等九項虛擬運動，10 人以上可辦企業團建、家庭日、校外教學，230 席活動場地可辦講座、記者會。線上看價目、填需求單，館方 2 個工作天內報價。捷運公館站步行可達。"
+home = head(home_title, home_desc, '/', [venue_ld(), offers_ld(), faq_ld()]) + nav('/') + f'''
+<section class="hero2"><div class="wrap"><div class="h2grid"><div>
+<h1>公館運動館企業團建・包場<small>台北虛擬運動場地｜4F 虛擬賽場</small></h1>
+<p class="lead">賽車模擬器、電競基地、虛擬自行車等九項虛擬運動整層包場，10 人以上就能辦，捷運公館站步行可達。</p>
+<div class="cta"><a class="btn g" href="#inquiry">填包場需求單</a><a class="btn o" href="#price">看價目與試算</a></div>
+</div><img src="/tour/racing.jpg" alt="公館運動館 4F 賽車模擬器包場" width="1200" height="800" fetchpriority="high"></div>
+<div class="h2text">
+<h2>為什麼把團建、家庭日辦在公館運動館</h2>
+<p>企業團建、家庭日、校外教學，最難的是找一個每個人都能參與、不用體力門檻、下雨也照辦的地方。公館運動館 4F 虛擬賽場把賽車、摩托車、自行車、划船、棒球、匹克球、熱舞、滑板和電競放在同一層，10 人到 230 人都排得進來，館方配工作人員帶玩，不用自己想流程。</p>
+<h2>兩種用法</h2>
+<p>原設施包場：整層只留給你們這一團，依人數級距計價、每節 2 小時，含館方工作人員。撤場辦活動：把設備撤到旁邊，當 230 席的活動場地辦講座、記者會、尾牙或賽事，半天 6 小時起租。下方可以直接看價目、試算，填需求單後館方 2 個工作天內聯絡。</p>
+</div></div></section>
+<section class="alt"><div class="wrap"><h2>4F 虛擬賽場九項設施</h2><p class="sub">{E(f4['intro'])}</p>{items_html(f4, True)}</div></section>
+<section id="price"><div class="wrap"><h2>4F 包場價目</h2><p class="sub">未稅價。頁面載入後會以館方最新價目表為準。</p>{price_html()}</div></section>
+<div class="alt">{form_html()}</div>
+<section class="tour2" id="tour3d"><div class="wrap"><h2>3D 場館導覽</h2><p class="sub">想先看環境再決定？4F 虛擬賽場、3F 運動特訓場、2F 體能基地、游泳館都能在線上走一圈，點設備看照片與介紹。</p></div>
+<div class="tourbox"><iframe id="tour" src="/tour/#4f" title="公館運動館 3D 立體導覽" loading="lazy" allow="fullscreen"></iframe></div>
+<div class="tourhint">拖曳旋轉、滑動縮放；導覽左上角可切換樓層，4F 設備卡片有「包場詢價」。</div></section>
 <section><div class="wrap"><h2>常見問題</h2><p class="sub">包場人數、餐飲、付款與取消規定。</p>{faq_html()}</div></section>
 <section class="alt"><div class="wrap"><h2>場館資訊與交通</h2><p class="sub">{E(VENUE['name'])}由{E(VENUE['company'])}營運。</p>{info_html()}</div></section>''' + footer()
-write('/index.html', home)
+write('/index.html', home.replace('href="/4f/#inquiry"','href="#inquiry"'))
 
 # ---------- 樓層頁 ----------
 for f in FLOORS:

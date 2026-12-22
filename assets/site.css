@@ -135,3 +135,17 @@ footer a{color:#fff}
 .qout b{font-size:24px;color:var(--blue2)}
 .qout span{font-size:13px;color:var(--mut)}
 @media(max-width:600px){.qout{margin-left:0;text-align:left;width:100%}}
+
+.hero2{background:var(--deep);color:#fff;padding:36px 0 40px}
+.h2grid{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center}
+.h2grid h1{margin:0 0 12px;font-size:clamp(28px,4vw,44px);line-height:1.15;font-weight:800}
+.h2grid h1 small{display:block;font-size:.5em;font-weight:700;color:#9fc3ee;margin-top:8px;letter-spacing:.02em}
+.h2grid .lead{color:#dbe7f7;font-size:18px;margin:0 0 20px}
+.h2grid img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.h2text{max-width:860px;margin:40px auto 0;text-align:center}
+.h2text h2{color:#fff;font-size:22px;margin:22px 0 8px}
+.h2text p{color:#c8d7ec;font-size:16px;line-height:1.85;margin:0}
+.tour2{background:var(--deep);color:#fff;padding-top:36px}
+.tour2 h2{color:#fff}.tour2 .sub{color:#bcd0ee}
+.tour2 .tourbox{height:min(85vh,820px)}
+@media(max-width:860px){.h2grid{grid-template-columns:1fr}.h2text{text-align:left}}
